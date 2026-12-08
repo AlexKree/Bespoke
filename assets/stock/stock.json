@@ -286,7 +286,7 @@
       "mileage": "45 000",
       "mileage_km": 45000,
       "country": "UK",
-      "status": "available",
+      "status": "sold",
       "sale_category": "both",
       "images": [
         "/assets/stock/images/vmax-1777650772838-501610.jpg",
@@ -882,7 +882,7 @@
       "mileage": "104 000km",
       "mileage_km": 104000,
       "country": "Japon",
-      "status": "available",
+      "status": "sold",
       "sale_category": "professionnel",
       "images": [
         "/assets/stock/images/img-1786788111783-4cad59.jpg",
