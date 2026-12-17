@@ -1959,16 +1959,22 @@ body.home footer .ivoryBar{display:none}
 body.home .hero3{
   position:relative;min-height:max(760px,100svh);display:grid;
   grid-template-columns:1fr 1fr;grid-template-rows:1fr auto auto auto;isolation:isolate;
+  overflow:clip;background:#131b29;--col:50vw;--trame:calc(var(--col)*1.35);
 }
+/* Papier gaufré : lisse derrière le titre, vagues dès la fin du texte (le pli est toujours juste au-dessus des boutons).
+   papier.webp = 1024×1536, les vagues commencent à la moitié ; --trame = largeur d'affichage, donc demi-hauteur = --trame × .75 */
+body.home .hero3-cta{position:relative}
+body.home .hero3-cta::before{content:'';position:absolute;z-index:-2;width:var(--col);left:calc(var(--bord,var(--gut))*-1);height:calc(var(--trame)*1.5);top:calc(var(--pli) - var(--trame)*.75);background:url(/assets/brand/papier.webp) 50% 0/var(--trame) auto no-repeat;pointer-events:none}
 body.home .hero3-media{grid-column:2;grid-row:1 / 4;position:relative;overflow:hidden;z-index:-1}
-body.home .hero3-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
-body.home .hero3-media::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(1,8,19,.42) 0,transparent 16%,transparent 62%,rgba(1,8,19,.86) 88%)}
-body.home .hero3-text{grid-column:1;grid-row:1;display:flex;flex-direction:column;justify-content:center;padding:150px var(--gut) 48px}
+body.home .hero3-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+body.home .hero3-media::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(1,8,19,.25) 0,transparent 14%)}
+body.home .hero3-text{grid-column:1;grid-row:1;display:flex;flex-direction:column;justify-content:center;padding:168px var(--gut) 44px}
 body.home .hero3 > *{min-width:0}
 body.home .hero3-text h1{margin:0 0 22px;font-size:clamp(34px,3.55vw,64px) !important;letter-spacing:-.028em;text-wrap:wrap}
 body.home .hero3-text p{font-size:clamp(16px,1.25vw,19px);line-height:1.6;color:var(--ivoire);max-width:33em}
-body.home .hero3-cta{display:flex;gap:16px;justify-content:flex-end;margin-top:clamp(40px,9vh,110px)}
-body.home .hero3-services{grid-column:1 / 3;grid-row:2;display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid rgba(248,243,233,.8)}
+body.home .hero3-cta{display:flex;gap:16px;justify-content:flex-end;margin-top:clamp(76px,11vh,120px);--pli:calc(clamp(76px,11vh,120px)*-.58)}
+body.home .hero3-services{grid-column:1 / 3;grid-row:2;display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid rgba(248,243,233,.8);margin:0 calc(var(--gut)*.5)}
+body.home .hero3-services b,body.home .hero3-services small,body.home .hero3-tag span{text-shadow:0 0 10px rgba(1,8,19,.85),0 0 3px rgba(1,8,19,.7)}
 body.home .hero3-services a{display:flex;align-items:center;gap:22px;padding:22px var(--gut) 24px}
 body.home .hero3-services a + a{border-left:1px solid rgba(248,243,233,.8)}
 body.home .hero3-services svg{height:52px;width:auto;flex-shrink:0;fill:none;stroke:var(--ivoire);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -1985,7 +1991,7 @@ body.home .hero3 > .ivoryBar{grid-column:1 / 3;grid-row:4}
   body.home .navbar{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:30px 0 0;align-items:center}
   body.home .brand{padding-left:var(--gut)}
   body.home .brandLogo{height:clamp(84px,7.6vw,118px)}
-  body.home .navbar nav{padding:0 var(--gut) 0 28px;display:block;width:100%}
+  body.home .navbar nav{align-self:start;margin-top:6px;padding:0 var(--gut) 0 28px;display:block;width:100%}
   body.home .navbar-menu{justify-content:space-between;gap:12px;width:100%}
   body.home .navMono{display:block}
   body.home .navbar-menu .navlink, body.home .lang a{font-size:clamp(12.500px,1vw,15px)}
@@ -1994,16 +2000,17 @@ body.home .hero3 > .ivoryBar{grid-column:1 / 3;grid-row:4}
 @media (max-width:1099px){
   body.home header{position:absolute;inset:0 0 auto;background:none;border:0}
   body.home .navbar{margin:0 16px;padding-left:0;padding-right:0;border-bottom:1px solid rgba(248,243,233,.35)}
-  body.home .hero3{grid-template-columns:1fr;grid-template-rows:auto clamp(250px,66vw,520px) auto auto auto;min-height:0;height:auto}
+  body.home .hero3{grid-template-columns:1fr;grid-template-rows:auto clamp(250px,66vw,520px) auto auto auto;min-height:0;height:auto;background:var(--nuit);--col:100vw;--trame:max(135vw,700px);--bord:20px}
   body.home .hero3-media{grid-column:1;grid-row:2}
   body.home .hero3-media picture{display:contents}
   body.home .hero3-media img{object-position:50% 0}
-  body.home .hero3-media::after{background:linear-gradient(180deg,var(--nuit) 0,transparent 22%,transparent 78%,var(--nuit) 100%)}
+  body.home .hero3-media::after{background:linear-gradient(180deg,transparent 78%,var(--nuit) 100%)}
   body.home .hero3-text{grid-column:1;padding:104px 20px 0}
   body.home .hero3-text h1{font-size:clamp(32px,9.200vw,40px) !important}
   body.home .hero3-text h1 br{display:none}
   body.home .hero3-text p{font-size:16px;line-height:1.5}
-  body.home .hero3-cta{flex-direction:column;gap:12px;margin-top:26px}
+  body.home .hero3-cta{flex-direction:column;gap:12px;margin-top:64px;padding-bottom:40px;--pli:-36px}
+  body.home .hero3-cta::before{height:auto;bottom:0}
   body.home .hero3-cta .btn{width:100%}
   body.home .hero3-services{grid-column:1;grid-row:3;grid-template-columns:1fr;border:0;margin:0 20px}
   body.home .hero3-services a,body.home .hero3-services a + a{border:0;border-top:1px solid var(--line);padding:14px 0;gap:18px}
