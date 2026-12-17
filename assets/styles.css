@@ -2056,25 +2056,28 @@ body.theme-bespoke .breadcrumb a:hover{color:var(--ivoire)}
 body.theme-bespoke .card{background:var(--panel2);border-color:var(--line);box-shadow:none}
 body.theme-bespoke .card:not(.media):hover{border-color:var(--line);box-shadow:none}
 body.theme-bespoke main > .container > .card.pad-lg:has(h1){background:none;border:0;padding:56px 0 8px}
-body.visuel-verte{--visuel:url(/assets/brand/auto-verte.webp)}
-body.visuel-nuit{--visuel:url(/assets/brand/auto-nuit.webp)}
-body.visuel-argent{--visuel:url(/assets/brand/auto-argent.webp)}
+body.visuel-verte{--visuel:url(/assets/brand/page-verte.webp)}
+body.visuel-nuit{--visuel:url(/assets/brand/page-nuit.webp)}
 body.visuel-medaillon{--visuel:url(/assets/brand/medaillon.webp)}
 body[class*="visuel-"] main > .container > .card.pad-lg:has(h1):first-child,
 body[class*="visuel-"] .market-hero{
   margin:0 calc(50% - 50vw) 72px;min-height:400px;
   padding:64px calc(50vw + var(--gut)) 64px max(var(--gut), calc(50vw - var(--max)/2));
   display:flex;flex-direction:column;justify-content:center;border:0;border-bottom:1px solid var(--line);
-  background:var(--visuel) 100% 50% / 50% 100% no-repeat, var(--nuit);background-size:50vw 100%,auto;
+  background:var(--nuit);position:relative;
 }
-body[class*="visuel-"] main > .container > .card.pad-lg:has(h1):first-child{background-size:max(50vw,0px) auto,auto;background-size:50vw 100%}
-body.visuel-verte main,body.visuel-nuit main,body.visuel-argent main,body.visuel-medaillon main{overflow-x:clip}
+/* Photo : toujours à ses proportions, recadrée autour de la voiture quelle que soit la largeur */
+body[class*="visuel-"] main > .container > .card.pad-lg:has(h1):first-child::after,
+body[class*="visuel-"] .market-hero::after{content:'';position:absolute;top:0;right:0;bottom:0;left:auto;width:50%;height:auto;background:var(--visuel) 50% 55% / cover no-repeat;pointer-events:none;opacity:1}
+body.visuel-verte main,body.visuel-nuit main,body.visuel-medaillon main{overflow-x:clip}
 body[class*="visuel-"] .market-hero{margin:0 0 56px}
 body[class*="visuel-"] .market-hero .container{padding:0;margin:0;max-width:none}
 body[class*="visuel-"] .market-hero h1{max-width:none}
 @media (max-width:1099px){
   body[class*="visuel-"] main > .container > .card.pad-lg:has(h1):first-child,
-  body[class*="visuel-"] .market-hero{padding:52px var(--gut) calc(50vw + 28px);background-size:100vw 50vw;background-position:50% 100%;min-height:0;margin-bottom:48px}
+  body[class*="visuel-"] .market-hero{padding:52px var(--gut) calc(50vw + 28px);min-height:0;margin-bottom:48px}
+  body[class*="visuel-"] main > .container > .card.pad-lg:has(h1):first-child::after,
+  body[class*="visuel-"] .market-hero::after{top:auto;left:0;right:0;width:auto;height:50vw}
 }
 body.theme-bespoke .contactLayout{padding-top:44px}
 body.theme-bespoke .contactLayout > .card.pad-lg{background:none;border:0;padding:0 24px 0 0}
