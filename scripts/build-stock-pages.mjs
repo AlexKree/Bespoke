@@ -528,7 +528,7 @@ function renderFacetPage(facet, l, allFacets) {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/styles.css?v=9" />
+  <link rel="stylesheet" href="../../assets/styles.css?v=10" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <meta name="theme-color" content="#010813" />
   <meta property="og:type" content="website" />
@@ -613,7 +613,7 @@ function renderPage(item, l, all) {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/styles.css?v=9" />
+  <link rel="stylesheet" href="../../assets/styles.css?v=10" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <meta name="theme-color" content="#010813" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -747,7 +747,7 @@ for (const l of LANGS) {
 const STATIC = [
   ['index.html', 1.0], ['stock.html', 0.9],
   ['import.html', 0.8], ['inspection.html', 0.8], ['services.html', 0.7],
-  ['track-record.html', 0.6], ['contact.html', 0.7],
+  ['contact.html', 0.7],
 ];
 const GALLERY = { fr: 'galerie.html', en: 'gallery.html' };
 const NEWS = { fr: 'actualites.html', en: 'news.html' };
