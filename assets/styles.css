@@ -2054,6 +2054,11 @@ body.theme-bespoke a.toolsRow:hover h3{color:var(--gold-light)}
 body.theme-bespoke .aiToolCta{display:inline-block;font-size:15px;font-weight:700;letter-spacing:0;color:var(--ivoire);margin-top:12px}
 body.theme-bespoke a.toolsRow:hover .aiToolCta{color:var(--gold-light)}
 
+/* ── Pages intérieures : bande de papier gaufré collée sous le logo, avant le texte (pas sur l'accueil) ── */
+body.theme-bespoke:not(.home) header{border-bottom:0}
+body.theme-bespoke:not(.home) header ~ main::before{content:'';display:block;width:100vw;margin-left:calc(50% - 50vw);height:clamp(64px,8vw,170px);background:#131b29 url(/assets/brand/vagues.webp) 50% 0/max(100%,820px) auto no-repeat}
+body.theme-bespoke:not(.home) main{overflow-x:clip}
+
 /* ── Pages intérieures : bandeau bi-zone (visuel à droite) ───────── */
 body.theme-bespoke main{padding:0 0 88px}
 body.theme-bespoke.home main{padding:0}
@@ -2180,4 +2185,4 @@ body.theme-bespoke footer .ivoryBar a:hover{color:var(--nuit)}
 @media (max-width:1000px){body.theme-bespoke .footerGrid{grid-template-columns:1fr 1fr;gap:36px}}
 @media (max-width:560px){body.theme-bespoke .footerGrid{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){body.theme-bespoke *{transition:none !important}}
-body.theme-bespoke .authPage{padding-top:64px;padding-bottom:64px}
+body.theme-bespoke .authPage{flex-direction:column;gap:64px;padding-top:0;padding-bottom:64px}
