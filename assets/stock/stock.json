@@ -2798,6 +2798,52 @@
         "/assets/stock/images/mercedes-benz-e-500-w211-2004-8.jpg"
       ],
       "image_focus": {}
+    },
+    {
+      "id": "bmw-335i-cab-2008",
+      "slug": "bmw-335i-cab-2008",
+      "ref": "BSP-070",
+      "vehicle_type": "car",
+      "make": "BMW",
+      "model": "335i cab",
+      "year": 2008,
+      "title": {
+        "fr": "BMW 335i Cabriolet E93 Pack M",
+        "en": "BMW 335i Convertible E93 M Sport"
+      },
+      "headline": {
+        "fr": "BMW 335i Cabriolet noir, 49 643 km, première immatriculation en mars 2008, origine Japon",
+        "en": "Black BMW 335i Convertible, 49,643 km, first registered March 2008, Japanese origin"
+      },
+      "description": {
+        "fr": "BMW 335i Cabriolet de génération E93, à toit rigide escamotable, motorisation essence, première immatriculation le 1er mars 2008. Le compteur affiche 49 643 km. Le véhicule est d'origine japonaise.\n\nLa carrosserie est noire, avec boucliers et bas de caisse de type M Sport. La voiture repose sur des jantes en alliage argent à doubles branches, frappées d'un logo M au centre. L'habitacle laisse apparaître une sellerie de teinte rouge. Le monogramme 335i figure sur la malle.\n\nLes photos montrent un état d'usage. Les optiques avant sont légèrement ternies, la peinture présente quelques traces superficielles et les jantes portent des dépôts de poussière de frein. Un examen sur place est recommandé pour apprécier l'état précis du véhicule.",
+        "en": "BMW 335i Convertible of the E93 generation, with retractable hardtop and petrol engine, first registered on 1 March 2008. The odometer reads 49,643 km. The vehicle is of Japanese origin.\n\nThe body is finished in black, with M Sport style bumpers and side skirts. The car sits on silver double-spoke alloy wheels with an M logo at the centre. The cabin shows red upholstery. A 335i badge is fitted on the boot lid.\n\nThe photos show a used condition. The front headlights are slightly dulled, the paint shows some superficial marks and the wheels carry brake dust deposits. An on-site inspection is recommended to assess the vehicle's exact condition."
+      },
+      "price_eur": 23000,
+      "mileage": "",
+      "mileage_km": 49643,
+      "country": "Japon",
+      "location": null,
+      "transmission": null,
+      "fuel_type": "Petrol",
+      "body_type": null,
+      "power_hp": null,
+      "exterior_color": "Noir",
+      "interior_color": null,
+      "vin": "WBAWL7***********",
+      "status": "available",
+      "sale_category": "both",
+      "images": [
+        "/assets/stock/images/bmw-335i-cab-2008-1.jpg",
+        "/assets/stock/images/bmw-335i-cab-2008-2.jpg",
+        "/assets/stock/images/bmw-335i-cab-2008-3.jpg",
+        "/assets/stock/images/bmw-335i-cab-2008-4.jpg",
+        "/assets/stock/images/bmw-335i-cab-2008-5.jpg",
+        "/assets/stock/images/bmw-335i-cab-2008-6.jpg",
+        "/assets/stock/images/bmw-335i-cab-2008-7.jpg",
+        "/assets/stock/images/bmw-335i-cab-2008-8.jpg"
+      ],
+      "image_focus": {}
     }
   ]
 }
