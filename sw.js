@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bespoke-cache-v27';
+const CACHE_NAME = 'bespoke-cache-v28';
 const STATIC_ASSETS = [
   // Pas de '/' ici : la racine renvoie desormais une redirection 302 par pays
   // (voir netlify.toml). cache.addAll suivrait le 302 et cache.put rejette une
@@ -9,22 +9,22 @@ const STATIC_ASSETS = [
   '/fr/concierge.html',
   '/fr/import.html',
   '/fr/inspection.html',
+  '/fr/actualites.html',
   '/fr/services.html',
   '/fr/contact.html',
   '/fr/a-propos.html',
-  '/fr/marche.html',
   '/fr/track-record.html',
   '/en/index.html',
   '/en/stock.html',
   '/en/concierge.html',
   '/en/import.html',
   '/en/inspection.html',
+  '/en/news.html',
   '/en/services.html',
   '/en/contact.html',
   '/en/a-propos.html',
   '/fr/galerie.html',
   '/en/gallery.html',
-  '/en/market.html',
   '/en/track-record.html',
   '/assets/styles.css',
   '/assets/site.js',

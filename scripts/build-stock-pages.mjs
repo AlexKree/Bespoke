@@ -527,10 +527,10 @@ function renderFacetPage(facet, l, allFacets) {
   <meta name="robots" content="index,follow" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/styles.css?v=7" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css?v=8" />
   <link rel="manifest" href="/manifest.webmanifest" />
-  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="theme-color" content="#010813" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="${url}" />
   <meta property="og:title" content="${esc(facet.title[l])}" />
@@ -546,14 +546,12 @@ function renderFacetPage(facet, l, allFacets) {
   <script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments); };</script>
   <script type="application/ld+json">${ld}</script>
 </head>
-<body class="theme-racing">
+<body class="theme-bespoke">
 ${shell[l].header}
 <main>
   <div class="container">
     <nav class="breadcrumb" aria-label="${esc(t.stock)}">
       <ol>
-        <li><a href="../index.html">${esc(t.home)}</a></li>
-        <li>/</li>
         <li><a href="../stock.html">${esc(t.stock)}</a></li>
         <li>/</li>
         <li aria-current="page">${esc(name)}</li>
@@ -614,10 +612,10 @@ function renderPage(item, l, all) {
   <meta name="robots" content="${item.status === 'sold' ? 'noindex,follow' : 'index,follow'}" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/styles.css?v=7" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css?v=8" />
   <link rel="manifest" href="/manifest.webmanifest" />
-  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="theme-color" content="#010813" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Bespoke" />
@@ -642,14 +640,12 @@ function renderPage(item, l, all) {
   <script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments); };</script>
   <script type="application/ld+json">${jsonLd(item, l, t, url)}</script>
 </head>
-<body class="theme-racing">
+<body class="theme-bespoke">
 ${shell[l].header}
 <main>
   <div class="container">
     <nav class="breadcrumb" aria-label="${esc(t.stock)}">
       <ol>
-        <li><a href="../index.html">${esc(t.home)}</a></li>
-        <li>/</li>
         <li><a href="../stock.html">${esc(t.stock)}</a></li>
         <li>/</li>
         <li aria-current="page">${esc(title)}</li>
@@ -749,11 +745,10 @@ for (const l of LANGS) {
 /* ── Sitemap ──────────────────────────────────────────────────────────── */
 
 const STATIC = [
-  ['index.html', 1.0], ['stock.html', 0.9], ['concierge.html', 0.8],
+  ['index.html', 1.0], ['stock.html', 0.9],
   ['import.html', 0.8], ['inspection.html', 0.8], ['services.html', 0.7],
-  ['track-record.html', 0.6], ['a-propos.html', 0.5], ['contact.html', 0.7],
+  ['track-record.html', 0.6], ['contact.html', 0.7],
 ];
-const MARKET = { fr: 'marche.html', en: 'market.html' };
 const GALLERY = { fr: 'galerie.html', en: 'gallery.html' };
 const NEWS = { fr: 'actualites.html', en: 'news.html' };
 
@@ -764,7 +759,6 @@ for (const l of LANGS) {
   for (const [p, prio] of STATIC) {
     urls.push(`  <url><loc>${SITE}/${l}/${p}</loc><changefreq>monthly</changefreq><priority>${prio}</priority></url>`);
   }
-  urls.push(`  <url><loc>${SITE}/${l}/${MARKET[l]}</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>`);
   urls.push(`  <url><loc>${SITE}/${l}/${GALLERY[l]}</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>`);
   urls.push(`  <url><loc>${SITE}/${l}/${NEWS[l]}</loc><changefreq>daily</changefreq><priority>0.7</priority></url>`);
 }

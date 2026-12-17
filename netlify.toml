@@ -115,6 +115,17 @@
   to   = "/en/stock.html"
   status = 301
 
+# « Marché » est intégré à « News & Market »
+[[redirects]]
+  from = "/fr/marche.html"
+  to   = "/fr/actualites.html#marche"
+  status = 301
+
+[[redirects]]
+  from = "/en/market.html"
+  to   = "/en/news.html#marche"
+  status = 301
+
 [[redirects]]
   from = "/fr/concierge"
   to   = "/fr/concierge.html"

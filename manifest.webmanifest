@@ -4,8 +4,8 @@
   "description": "Sourcing, mandats et import de voitures de prestige et de collection.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0a0a0a",
-  "theme_color": "#0a0a0a",
+  "background_color": "#010813",
+  "theme_color": "#010813",
   "orientation": "portrait-primary",
   "lang": "fr",
   "icons": [

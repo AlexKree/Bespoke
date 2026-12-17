@@ -1828,71 +1828,345 @@ a.toolsRow:hover .aiToolCta{color:#e6cc88}
 .vpRelatedMeta{font-size:12.5px;letter-spacing:.04em;color:var(--muted2)}
 
 /* ═══════════════════════════════════════════════════════════════════
-   THEME — Relook "Monochrome course" (accueil, en validation PR)
-   Scopé à body.theme-racing : n'affecte aucune autre page. La quasi-
-   totalité des composants suit automatiquement via les variables
-   --gold/--bg0/--serif/etc. redéfinies ici ; le reste (couleurs
-   codées en dur ailleurs dans la feuille de style) est réécrit
-   explicitement en dessous.
+   THEME — Charte graphique web BeSpoke (décembre 2026)
+   Bleu nuit, ivoire, acier, or champagne, encre chaude. Inter.
+   Scopé à body.theme-bespoke ; les composants suivent via les variables.
 ═══════════════════════════════════════════════════════════════════ */
-body.theme-racing{
-  --bg0:#0a0a0a; --bg1:#000000;
-  --panel: rgba(255,255,255,.05);
-  --panel2: rgba(255,255,255,.03);
-  --panel-hover: rgba(255,255,255,.08);
-  --line: rgba(255,255,255,.14);
-  --line-gold: rgba(232,56,42,.40);
-  --text:#f2f2f0;
-  --muted: rgba(242,242,240,.6);
-  --muted2: rgba(242,242,240,.4);
-  --gold:#e8382a;
-  --gold-light:#ff5b46;
-  --gold-dim: rgba(232,56,42,.16);
-  --gold-glow: rgba(232,56,42,.10);
+body.theme-bespoke{
+  --nuit:#010813; --ivoire:#F8F3E9; --acier:#BBBCC2; --or:#C9AA77; --encre:#321D1B;
+  --bg0:var(--nuit); --bg1:var(--nuit);
+  --panel:#0A121F; --panel2:#070E1A; --panel-hover:#101A2A;
+  --line:rgba(248,243,233,.16); --line-gold:rgba(201,170,119,.45);
+  --text:var(--ivoire); --muted:var(--acier); --muted2:#9497A1;
+  --gold:var(--or); --gold-light:#DCC79F;
+  --gold-dim:rgba(201,170,119,.14); --gold-glow:rgba(201,170,119,.07);
   --r-xl:0; --r-lg:0; --r-md:0;
-  --serif:'Space Grotesk', system-ui, sans-serif;
-  --sans:'Space Grotesk', system-ui, sans-serif;
-  background:#0a0a0a;
+  --shadow-card:none; --shadow-card-hover:none;
+  --serif:'Inter', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --sans:'Inter', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --max:1240px; --gut:clamp(20px,3.2vw,48px);
+  background:var(--nuit); font-size:16px; color:var(--text);
 }
-body.theme-racing header{background: rgba(10,10,10,.92)}
-body.theme-racing footer{background: rgba(0,0,0,.4)}
-body.theme-racing .brand .name{letter-spacing:.12em}
-body.theme-racing .brand:hover .mark{box-shadow:0 4px 18px rgba(232,56,42,.30)}
-body.theme-racing .heroV2-title,
-body.theme-racing .sectionTitle h2{text-transform:uppercase}
-body.theme-racing h1{font-size:clamp(28px,3.4vw,42px) !important}
-body.theme-racing h2{font-size:clamp(20px,2.5vw,28px)}
-body.theme-racing .heroV2{border:none; box-shadow:none; background:transparent}
-body.theme-racing .heroV2-media{border-left:3px solid var(--gold)}
-body.theme-racing .heroV2-media img{filter:grayscale(1) contrast(1.15) brightness(.9)}
-body.theme-racing .btn.primary,
-body.theme-racing .btnPrimary{
-  border-color:var(--gold); background:var(--gold); color:#0a0a0a;
-  font-weight:700; text-transform:uppercase; letter-spacing:.03em;
+body.theme-bespoke .container{padding:0 var(--gut);max-width:calc(var(--max) + 2*var(--gut))}
+
+/* ── Titres et textes ────────────────────────────────────────────── */
+body.theme-bespoke h1{font-weight:400;font-size:clamp(34px,4vw,56px) !important;line-height:1.14;letter-spacing:-.022em;margin:0 0 20px;text-wrap:balance}
+body.theme-bespoke h2,
+body.theme-bespoke .market-section-title{font-weight:400;font-size:clamp(26px,2.6vw,36px);line-height:1.2;letter-spacing:-.016em;text-wrap:balance}
+body.theme-bespoke .lead{font-size:clamp(16px,1.25vw,18px);line-height:1.6;color:var(--muted);max-width:60ch}
+body.theme-bespoke .kicker,
+body.theme-bespoke .market-hero .kicker{font-size:14px;letter-spacing:0;text-transform:none;font-weight:400;color:var(--or);margin-bottom:14px}
+body.theme-bespoke .kicker.sold{color:#e58a84} body.theme-bespoke .kicker.available{color:#7cc7a0}
+body.theme-bespoke .sectionTitle .sub{font-style:normal;font-size:16px}
+body.theme-bespoke .sep,
+body.theme-bespoke .market-sep{width:auto;height:1px;background:var(--line);margin:20px 0 28px}
+body.theme-bespoke .section{margin-top:72px}
+body.theme-bespoke main.section{margin-top:0}
+body.theme-bespoke .mini{font-size:14px;color:var(--muted2)}
+body.theme-bespoke blockquote{border-left:0;background:none;padding:0;font-style:normal;font-size:clamp(18px,1.6vw,22px);line-height:1.5;color:var(--text);max-width:56ch}
+
+/* ── Boutons ─────────────────────────────────────────────────────── */
+body.theme-bespoke .btn,
+body.theme-bespoke .btnSecondary{
+  background:transparent;border:1px solid var(--ivoire);color:var(--ivoire);
+  font-weight:700;font-size:15px;letter-spacing:0;padding:15px 26px;justify-content:center;
 }
-body.theme-racing .btn.primary:hover,
-body.theme-racing .btnPrimary:hover{
-  background:var(--gold-light); border-color:var(--gold-light); color:#0a0a0a; box-shadow:none;
+body.theme-bespoke .btn:hover,
+body.theme-bespoke .btnSecondary:hover{background:rgba(248,243,233,.12);border-color:var(--ivoire);box-shadow:none;transform:none}
+body.theme-bespoke .btn.primary,
+body.theme-bespoke .btnPrimary{background:var(--ivoire);border-color:var(--ivoire);color:var(--encre)}
+body.theme-bespoke .btn.primary:hover,
+body.theme-bespoke .btnPrimary:hover{background:#fff;border-color:#fff;color:var(--encre);box-shadow:none}
+body.theme-bespoke .btnSm{font-size:14px;padding:10px 16px}
+body.theme-bespoke .btnIcon{padding:0;width:40px;height:40px}
+
+/* ── En-tête ─────────────────────────────────────────────────────── */
+body.theme-bespoke header{background:var(--nuit);backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid var(--line)}
+body.theme-bespoke .navbar{padding:16px var(--gut);gap:32px}
+body.theme-bespoke .brand{display:block;flex-shrink:0}
+body.theme-bespoke .brandLogo{display:block;height:52px;width:auto}
+body.theme-bespoke nav[aria-label]{position:relative}
+body.theme-bespoke .navbar-menu{display:flex;align-items:center;gap:clamp(14px,1.9vw,32px)}
+body.theme-bespoke .navMono{display:none}
+body.theme-bespoke .navMono img{display:block;width:32px;height:32px}
+body.theme-bespoke .navlink{
+  border:0;background:none;padding:10px 0;font-size:14px;font-weight:400;letter-spacing:.01em;
+  color:var(--ivoire);text-transform:uppercase;white-space:nowrap;
 }
-body.theme-racing blockquote{background: rgba(232,56,42,.06)}
-body.theme-racing .aiToolCard:hover .aiToolCta,
-body.theme-racing a.toolsRow:hover .aiToolCta{color:var(--gold-light)}
-body.theme-racing .card:not(.media):hover{border-color: rgba(232,56,42,.25)}
-body.theme-racing .stockControlsLeft input:focus,
-body.theme-racing .stockSort select:focus,
-body.theme-racing .input:focus, body.theme-racing .select:focus,
-body.theme-racing .msgCompose textarea:focus{
-  border-color: rgba(232,56,42,.60);
-  box-shadow: 0 0 0 3px rgba(232,56,42,.12);
+body.theme-bespoke .navlink:hover{color:var(--gold-light);background:none}
+body.theme-bespoke .navlink.active,
+body.theme-bespoke .navGroup:has(.active) > .navlink{color:var(--or);background:none}
+body.theme-bespoke .navGroup{position:relative}
+@media (min-width:1100px){body.theme-bespoke .navGroup{display:flex}}
+body.theme-bespoke .navSub a{display:block;font-size:15px;color:var(--ivoire);padding:10px 20px;white-space:nowrap}
+body.theme-bespoke .navSub a.active{color:var(--or)}
+body.theme-bespoke .lang{margin:0;gap:0}
+body.theme-bespoke .lang a{border:0;background:none;padding:10px 0;font-size:14px;font-weight:400;letter-spacing:.01em;color:var(--ivoire)}
+body.theme-bespoke .lang a::before{display:none}
+body.theme-bespoke .lang a.active{display:none}
+body.theme-bespoke .lang a:hover{color:var(--gold-light);background:none}
+@media (min-width:1100px){
+  body.theme-bespoke .navbar-toggle{display:none}
+  body.theme-bespoke .navSub{
+    position:absolute;top:100%;left:-20px;min-width:240px;padding:10px 0;
+    background:var(--nuit);border:1px solid var(--line);
+    opacity:0;visibility:hidden;transition:opacity .18s,visibility .18s;
+  }
+  body.theme-bespoke .navGroup:hover .navSub,
+  body.theme-bespoke .navGroup:focus-within .navSub{opacity:1;visibility:visible}
+  body.theme-bespoke .navSub a:hover{background:var(--panel-hover)}
 }
-body.theme-racing .stockCard:hover{box-shadow: var(--shadow-card-hover), 0 0 0 1px rgba(232,56,42,.18)}
-body.theme-racing .thumbBtn.active{box-shadow:0 0 0 1px rgba(232,56,42,.35)}
-body.theme-racing .thumbBtn:hover{border-color: rgba(232,56,42,.60)}
-body.theme-racing .walletBalance{background: linear-gradient(135deg, rgba(232,56,42,.14) 0%, rgba(232,56,42,.06) 100%)}
-body.theme-racing .msgBubble.mine{background: linear-gradient(135deg, rgba(232,56,42,.20) 0%, rgba(232,56,42,.10) 100%)}
-body.theme-racing .market-hero{background: linear-gradient(135deg, rgba(232,56,42,.10) 0%, rgba(0,0,0,0) 60%)}
-body.theme-racing .car-photo-card .car-bg{background: linear-gradient(135deg, rgba(232,56,42,.08) 0%, rgba(0,0,0,.8) 100%)}
-body.theme-racing .timeline-milestone{background: linear-gradient(135deg, rgba(232,56,42,.12) 0%, rgba(232,56,42,.04) 100%)}
-@media (max-width:1023px){
-  body.theme-racing .navbar-menu{background: rgba(10,10,10,.98)}
+@media (max-width:1099px){
+  body.theme-bespoke .navbar-toggle{
+    display:flex;flex-direction:row;align-items:center;gap:12px;width:auto;height:44px;padding:0;
+    border:0;color:var(--ivoire);font:700 15px var(--sans);
+  }
+  body.theme-bespoke .navbar-toggle:hover{background:none}
+  body.theme-bespoke .navbar-toggle i{display:grid;gap:6px}
+  body.theme-bespoke .navbar-toggle span{width:20px;height:1px;background:var(--ivoire)}
+  body.theme-bespoke .navbar-toggle.open span:nth-child(1){transform:translateY(3.5px) rotate(45deg)}
+  body.theme-bespoke .navbar-toggle.open span:nth-child(2){opacity:1;transform:translateY(-3.5px) rotate(-45deg)}
+  body.theme-bespoke nav[aria-label]{position:static}
+  body.theme-bespoke .navbar-menu{
+    position:absolute;top:100%;left:0;right:0;width:auto;max-height:calc(100dvh - 80px);overflow-y:auto;
+    flex-direction:column;align-items:stretch;gap:0;padding:8px var(--gut) 28px;
+    background:var(--nuit);border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    opacity:0;visibility:hidden;pointer-events:none;transform:none;transition:opacity .2s,visibility .2s;z-index:39;
+  }
+  body.theme-bespoke .navbar-menu.open{opacity:1;visibility:visible;pointer-events:auto}
+  body.theme-bespoke .navbar-menu .navlink{font-size:17px;text-transform:none;padding:14px 0 6px}
+  body.theme-bespoke .navSub{padding-bottom:10px;border-bottom:1px solid var(--line)}
+  body.theme-bespoke .navSub a{padding:9px 0;color:var(--muted);font-size:16px}
+  body.theme-bespoke .navbar-menu .lang{margin:0;padding:6px 0 0;border:0}
+  body.theme-bespoke .navbar-menu .lang a{font-size:17px}
 }
+@media (max-width:640px){
+  body.theme-bespoke .navbar{padding-top:12px;padding-bottom:12px}
+  body.theme-bespoke .brandLogo{height:42px}
+}
+
+/* ── Bandeau ivoire ──────────────────────────────────────────────── */
+body.theme-bespoke .ivoryBar{
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+  background:var(--ivoire);color:var(--nuit);padding:18px var(--gut);font-size:15px;
+}
+body.theme-bespoke .ivoryBar a:hover{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:640px){body.theme-bespoke .ivoryBar{font-size:13px;padding:14px 16px}}
+
+/* ── Accueil bi-zone ─────────────────────────────────────────────── */
+body.home main{padding:0}
+body.home footer .ivoryBar{display:none}
+body.home .hero3{
+  position:relative;min-height:max(760px,100svh);display:grid;
+  grid-template-columns:1fr 1fr;grid-template-rows:1fr auto auto auto;isolation:isolate;
+}
+body.home .hero3-media{grid-column:2;grid-row:1 / 4;position:relative;overflow:hidden;z-index:-1}
+body.home .hero3-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+body.home .hero3-media::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(1,8,19,.42) 0,transparent 16%,transparent 62%,rgba(1,8,19,.86) 88%)}
+body.home .hero3-text{grid-column:1;grid-row:1;display:flex;flex-direction:column;justify-content:center;padding:150px var(--gut) 48px}
+body.home .hero3 > *{min-width:0}
+body.home .hero3-text h1{margin:0 0 22px;font-size:clamp(34px,3.55vw,64px) !important;letter-spacing:-.028em;text-wrap:wrap}
+body.home .hero3-text p{font-size:clamp(16px,1.25vw,19px);line-height:1.6;color:var(--ivoire);max-width:33em}
+body.home .hero3-cta{display:flex;gap:16px;justify-content:flex-end;margin-top:clamp(40px,9vh,110px)}
+body.home .hero3-services{grid-column:1 / 3;grid-row:2;display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid rgba(248,243,233,.8)}
+body.home .hero3-services a{display:flex;align-items:center;gap:22px;padding:22px var(--gut) 24px}
+body.home .hero3-services a + a{border-left:1px solid rgba(248,243,233,.8)}
+body.home .hero3-services svg{height:52px;width:auto;flex-shrink:0;fill:none;stroke:var(--ivoire);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+body.home .hero3-services b{display:block;font-size:18px;font-weight:700;margin-bottom:4px}
+body.home .hero3-services small{font-size:15px;color:var(--ivoire)}
+body.home .hero3-services a:hover b{color:var(--gold-light)}
+body.home .hero3-tag{grid-column:1 / 3;grid-row:3;display:flex;align-items:center;justify-content:center;position:relative;padding:34px var(--gut)}
+body.home .hero3-tag p{display:flex;gap:2.6em;font-size:15px;letter-spacing:.5em;text-transform:uppercase}
+body.home .hero3-tag i{font-style:normal}
+body.home .hero3-tag img{position:absolute;right:var(--gut);height:44px;width:auto}
+body.home .hero3 > .ivoryBar{grid-column:1 / 3;grid-row:4}
+@media (min-width:1100px){
+  body.home header{position:absolute;inset:0 0 auto;background:none;border:0;z-index:40}
+  body.home .navbar{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:30px 0 0;align-items:center}
+  body.home .brand{padding-left:var(--gut)}
+  body.home .brandLogo{height:clamp(84px,7.6vw,118px)}
+  body.home .navbar nav{padding:0 var(--gut) 0 28px;display:block;width:100%}
+  body.home .navbar-menu{justify-content:space-between;gap:12px;width:100%}
+  body.home .navMono{display:block}
+  body.home .navbar-menu .navlink, body.home .lang a{font-size:clamp(12.500px,1vw,15px)}
+}
+@media (min-width:1100px) and (max-width:1279px){body.home .navMono{display:none}}
+@media (max-width:1099px){
+  body.home header{position:absolute;inset:0 0 auto;background:none;border:0}
+  body.home .navbar{margin:0 16px;padding-left:0;padding-right:0;border-bottom:1px solid rgba(248,243,233,.35)}
+  body.home .hero3{grid-template-columns:1fr;grid-template-rows:auto clamp(250px,66vw,520px) auto auto auto;min-height:0;height:auto}
+  body.home .hero3-media{grid-column:1;grid-row:2}
+  body.home .hero3-media picture{display:contents}
+  body.home .hero3-media img{object-position:50% 0}
+  body.home .hero3-media::after{background:linear-gradient(180deg,var(--nuit) 0,transparent 22%,transparent 78%,var(--nuit) 100%)}
+  body.home .hero3-text{grid-column:1;padding:104px 20px 0}
+  body.home .hero3-text h1{font-size:clamp(32px,9.200vw,40px) !important}
+  body.home .hero3-text h1 br{display:none}
+  body.home .hero3-text p{font-size:16px;line-height:1.5}
+  body.home .hero3-cta{flex-direction:column;gap:12px;margin-top:26px}
+  body.home .hero3-cta .btn{width:100%}
+  body.home .hero3-services{grid-column:1;grid-row:3;grid-template-columns:1fr;border:0;margin:0 20px}
+  body.home .hero3-services a,body.home .hero3-services a + a{border:0;border-top:1px solid var(--line);padding:14px 0;gap:18px}
+  body.home .hero3-services svg{height:30px;width:38px}
+  body.home .hero3-services b{font-size:16px;margin:0}
+  body.home .hero3-services small{font-size:14px;color:var(--acier)}
+  body.home .hero3-tag{grid-column:1;grid-row:4;padding:18px 12px 22px}
+  body.home .hero3-tag p{gap:.8em;font-size:11px;letter-spacing:.22em}
+  body.home .hero3-tag img{display:none}
+  body.home .hero3 > .ivoryBar{grid-column:1;grid-row:5}
+}
+
+/* ── Accueil : citation bi-zone ──────────────────────────────────── */
+body.home .homeQuote{display:grid;grid-template-columns:1fr 1fr;min-height:560px;border-bottom:1px solid var(--line)}
+body.home .homeQuote blockquote{display:flex;align-items:flex-start;padding:96px var(--gut);max-width:none;font-size:clamp(20px,1.9vw,28px);line-height:1.45;letter-spacing:-.01em;background:#131b29 url(/assets/brand/papier.webp) 50% 22%/cover}
+body.home .homeQuote img{width:100%;height:100%;max-height:640px;object-fit:cover;display:block}
+@media (max-width:1099px){
+  body.home .homeQuote{grid-template-columns:1fr;min-height:0}
+  body.home .homeQuote blockquote{padding:56px 20px 150px}
+  body.home .homeQuote img{height:72vw}
+}
+
+/* ── News & Market ───────────────────────────────────────────────── */
+body.theme-bespoke .newsJump{display:flex;gap:28px;margin-top:22px;font-size:16px}
+body.theme-bespoke .newsJump a{border-bottom:1px solid var(--or);padding-bottom:4px}
+body.theme-bespoke .marketBlock{margin-top:88px;padding-top:72px;border-top:1px solid var(--line);scroll-margin-top:80px}
+body.theme-bespoke .marketBlock[hidden]{display:none}
+body.theme-bespoke .marketBlock-head h2{font-size:clamp(32px,3.6vw,48px);margin-bottom:16px}
+body.theme-bespoke .marketBlock .market-section{padding:48px 0 0}
+body.theme-bespoke .marketBlock .market-section-title{font-size:clamp(22px,2vw,28px)}
+
+/* ── Listes numérotées ───────────────────────────────────────────── */
+body.theme-bespoke .toolsRow{grid-template-columns:44px 1fr;gap:20px;padding:28px 0}
+body.theme-bespoke .toolsRow .num{font-size:15px;line-height:1.7;font-weight:400;color:var(--or);font-variant-numeric:tabular-nums}
+body.theme-bespoke .toolsRow .kicker{color:var(--muted2);margin-bottom:4px}
+body.theme-bespoke .toolsRow h3{font-size:20px;font-weight:400;letter-spacing:-.01em}
+body.theme-bespoke .toolsRow p{font-size:16px}
+body.theme-bespoke a.toolsRow:hover{background:none}
+body.theme-bespoke a.toolsRow:hover h3{color:var(--gold-light)}
+body.theme-bespoke .aiToolCta{display:inline-block;font-size:15px;font-weight:700;letter-spacing:0;color:var(--ivoire);margin-top:12px}
+body.theme-bespoke a.toolsRow:hover .aiToolCta{color:var(--gold-light)}
+
+/* ── Pages intérieures : bandeau bi-zone (visuel à droite) ───────── */
+body.theme-bespoke main{padding:0 0 88px}
+body.theme-bespoke.home main{padding:0}
+body.theme-bespoke .breadcrumb{padding-top:28px}
+body.theme-bespoke .breadcrumb ol{font-size:14px}
+body.theme-bespoke .breadcrumb a{color:var(--muted)}
+body.theme-bespoke .breadcrumb a:hover{color:var(--ivoire)}
+body.theme-bespoke .card{background:var(--panel2);border-color:var(--line);box-shadow:none}
+body.theme-bespoke .card:not(.media):hover{border-color:var(--line);box-shadow:none}
+body.theme-bespoke main > .container > .card.pad-lg:has(h1){background:none;border:0;padding:56px 0 8px}
+body.visuel-verte{--visuel:url(/assets/brand/auto-verte.webp)}
+body.visuel-nuit{--visuel:url(/assets/brand/auto-nuit.webp)}
+body.visuel-argent{--visuel:url(/assets/brand/auto-argent.webp)}
+body.visuel-medaillon{--visuel:url(/assets/brand/medaillon.webp)}
+body[class*="visuel-"] main > .container > .card.pad-lg:has(h1):first-child,
+body[class*="visuel-"] .market-hero{
+  margin:0 calc(50% - 50vw) 72px;min-height:400px;
+  padding:64px calc(50vw + var(--gut)) 64px max(var(--gut), calc(50vw - var(--max)/2));
+  display:flex;flex-direction:column;justify-content:center;border:0;border-bottom:1px solid var(--line);
+  background:var(--visuel) 100% 50% / 50% 100% no-repeat, var(--nuit);background-size:50vw 100%,auto;
+}
+body[class*="visuel-"] main > .container > .card.pad-lg:has(h1):first-child{background-size:max(50vw,0px) auto,auto;background-size:50vw 100%}
+body.visuel-verte main,body.visuel-nuit main,body.visuel-argent main,body.visuel-medaillon main{overflow-x:clip}
+body[class*="visuel-"] .market-hero{margin:0 0 56px}
+body[class*="visuel-"] .market-hero .container{padding:0;margin:0;max-width:none}
+body[class*="visuel-"] .market-hero h1{max-width:none}
+@media (max-width:1099px){
+  body[class*="visuel-"] main > .container > .card.pad-lg:has(h1):first-child,
+  body[class*="visuel-"] .market-hero{padding:52px var(--gut) calc(50vw + 28px);background-size:100vw 50vw;background-position:50% 100%;min-height:0;margin-bottom:48px}
+}
+body.theme-bespoke .contactLayout{padding-top:44px}
+body.theme-bespoke .contactLayout > .card.pad-lg{background:none;border:0;padding:0 24px 0 0}
+@media (max-width:900px){body.theme-bespoke .contactLayout > .card.pad-lg{padding:0}}
+
+/* ── Formulaires ─────────────────────────────────────────────────── */
+body.theme-bespoke input,body.theme-bespoke textarea,body.theme-bespoke select,
+body.theme-bespoke .input,body.theme-bespoke .select{background:var(--panel2);border:1px solid rgba(248,243,233,.28);font-size:16px;color:var(--ivoire)}
+body.theme-bespoke input[type=checkbox],body.theme-bespoke input[type=radio]{accent-color:var(--or)}
+body.theme-bespoke input:focus,body.theme-bespoke textarea:focus,body.theme-bespoke select:focus,
+body.theme-bespoke .input:focus,body.theme-bespoke .select:focus,body.theme-bespoke .stockControlsLeft input:focus,
+body.theme-bespoke .stockSort select:focus,body.theme-bespoke .msgCompose textarea:focus{background:var(--panel);border-color:var(--or);box-shadow:0 0 0 1px var(--or)}
+body.theme-bespoke select option{background:var(--nuit)}
+body.theme-bespoke .contactForm label,body.theme-bespoke .aiTool label,body.theme-bespoke .formGroup label,
+body.theme-bespoke .stockFilter label,body.theme-bespoke .contactList dt,body.theme-bespoke .contactPoints strong,
+body.theme-bespoke .aiFacts dt,body.theme-bespoke .aiChipLabel,body.theme-bespoke .aiExamplesLabel,
+body.theme-bespoke .vpSpecs dt,body.theme-bespoke .aiCrossLabel,body.theme-bespoke .aiHubNum,
+body.theme-bespoke .stat-card .stat-label,body.theme-bespoke .aiObsZone,body.theme-bespoke .aiSev{font-size:14px;letter-spacing:0;text-transform:none;font-weight:400;color:var(--muted)}
+body.theme-bespoke .contactPoints strong{color:var(--ivoire);font-weight:700;font-size:16px}
+body.theme-bespoke .contactPoints span,body.theme-bespoke .contactList dd{font-size:16px}
+
+/* ── Services, marché, outils IA ─────────────────────────────────── */
+body.theme-bespoke .mission-section{background:none;border:0;padding:0}
+body.theme-bespoke .mission-section .container{padding:0}
+body.theme-bespoke .mission-grid{margin:0;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+body.theme-bespoke .mission-card{background:none;border:0;border-radius:0;padding:36px 32px 40px}
+body.theme-bespoke .mission-card:first-child{padding-left:0}
+body.theme-bespoke .mission-card + .mission-card{border-left:1px solid var(--line)}
+body.theme-bespoke .mission-card:hover{transform:none;background:none}
+body.theme-bespoke .mission-title{font-size:22px;font-weight:400;letter-spacing:-.01em;color:var(--ivoire)}
+body.theme-bespoke .mission-text{font-size:16px;line-height:1.65;font-weight:400;color:var(--muted)}
+@media (max-width:1024px){body.theme-bespoke .mission-card,body.theme-bespoke .mission-card:first-child{padding:26px 0}body.theme-bespoke .mission-card + .mission-card{border-left:0;border-top:1px solid var(--line)}}
+body.theme-bespoke :is(.stat-card,.appreciation-card,.opportunity-card,.differentiator-card,.timeline-milestone,.car-photo-card,.aiHubCard,.item,.stat){background:var(--panel2);border:1px solid var(--line)}
+body.theme-bespoke :is(.stat-card,.appreciation-card,.opportunity-card,.differentiator-card,.car-photo-card,.vpRelatedCard,.tile,.stockCard):hover{transform:none;border-color:var(--line-gold)}
+body.theme-bespoke .car-photo-card .car-bg{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 45%,rgba(1,8,19,.92))}
+body.theme-bespoke .car-photo-card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+body.theme-bespoke .car-photo-card .car-card-name{position:relative;z-index:2;color:var(--text,#F8F3E9)}
+body.theme-bespoke .newsCover{overflow:hidden}
+body.theme-bespoke .newsCover img:not(.newsLogo){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+body.theme-bespoke :is(.stat-value,.appreciation-value,.car-name,.opp-title,.diff-title,.timeline-year,.car-card-name,.aiHubName){font-weight:400 !important;letter-spacing:-.01em !important}
+body.theme-bespoke .stat-card{text-align:left}
+body.theme-bespoke .market-hero .lead{font-size:18px}
+body.theme-bespoke .aiHubCard.current{border-color:var(--or)}
+body.theme-bespoke .aiHubDesc,body.theme-bespoke .opp-text,body.theme-bespoke .diff-text{font-size:15px !important}
+body.theme-bespoke .aiHubCta{font-size:14px;letter-spacing:0;text-transform:none;font-weight:700}
+body.theme-bespoke .aiIntroNote{border-left:0;background:none;padding:0;font-size:16px}
+body.theme-bespoke .aiPoweredNote{font-size:14px}
+body.theme-bespoke :is(.badge,.stockCatBadge,.dealBadge,.stockBadge,.viewsBadge,.catBtn,.aiExample,.stat-badge,.tl-badge,.cagr-badge,.aiScore){border-radius:0 !important}
+
+/* ── Stock et fiches ─────────────────────────────────────────────── */
+body.theme-bespoke .stockCard{background:var(--panel2);border-color:var(--line)}
+body.theme-bespoke .stockCard:hover{box-shadow:none}
+body.theme-bespoke .stockCardImage::after{display:none}
+body.theme-bespoke .stockCardTitle{font-size:19px;font-weight:400;letter-spacing:-.01em;line-height:1.3}
+body.theme-bespoke .stockCardMeta{font-size:14px;letter-spacing:0}
+body.theme-bespoke .stockCardVin{font-size:13px;letter-spacing:0;opacity:1}
+body.theme-bespoke .stockCardPrice{letter-spacing:0;font-size:16px}
+body.theme-bespoke .stockBadge{font-size:12px;letter-spacing:0;text-transform:none;font-weight:700;padding:5px 10px;background:var(--nuit) !important;backdrop-filter:none}
+body.theme-bespoke .stockCatBadge,body.theme-bespoke .dealBadge{font-size:12px;letter-spacing:0;text-transform:none}
+body.theme-bespoke .stockGroupTitle{font-size:20px;font-weight:400;letter-spacing:-.01em;text-transform:none;color:var(--ivoire)}
+body.theme-bespoke .modalPanel{background:var(--nuit)}
+body.theme-bespoke .modalTitle,body.theme-bespoke .vpPrice,body.theme-bespoke .vpRelatedTitle{font-weight:400;letter-spacing:-.01em}
+body.theme-bespoke .vpTitle{font-size:clamp(28px,2.8vw,40px) !important}
+body.theme-bespoke .vpSpecs dd{font-size:16px}
+body.theme-bespoke .vpDescBody p{font-size:16px}
+body.theme-bespoke .thumbBtn.active,body.theme-bespoke .vpThumb.active{border-color:var(--or);box-shadow:none}
+body.theme-bespoke .walletBalance,body.theme-bespoke .msgBubble.mine{background:var(--panel)}
+body.theme-bespoke .newsCover{background:var(--panel) !important}
+body.theme-bespoke .newsTitle{font-weight:400;font-size:19px;line-height:1.35;letter-spacing:-.01em;text-wrap:wrap}
+body.theme-bespoke .newsCover{border-radius:0 !important}
+body.theme-bespoke .newsCover .newsLogo{width:130px;height:auto;border-radius:0;box-shadow:none}
+body.theme-bespoke .newsCountry,body.theme-bespoke .newsCredit{border-radius:0}
+body.theme-bespoke .newsMore{display:block;margin:32px auto 0}
+body.theme-bespoke .opp-icon,body.theme-bespoke .diff-icon{display:none}
+body.theme-bespoke .newsKind{text-transform:none;letter-spacing:0;font-weight:400}
+
+/* ── Pied de page ────────────────────────────────────────────────── */
+body.theme-bespoke footer{background:var(--nuit);border-top:1px solid var(--line);padding:64px 0 0}
+body.home footer{border-top:0}
+body.theme-bespoke .footerGrid{grid-template-columns:1.7fr 1fr 1fr 1.3fr;gap:48px}
+body.theme-bespoke .footerLogo{height:64px;width:auto;display:block;margin-bottom:24px}
+body.theme-bespoke .footerTitle{font-size:16px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--ivoire)}
+body.theme-bespoke .footerText{font-size:15px;max-width:38ch}
+body.theme-bespoke .footerLinks{gap:10px}
+body.theme-bespoke .footerLinks a,body.theme-bespoke .footerText a{font-size:15px;color:var(--muted)}
+body.theme-bespoke footer a:hover{color:var(--gold-light)}
+body.theme-bespoke .footerSocial{display:flex;gap:18px;margin-top:24px;color:var(--or)}
+body.theme-bespoke .footerNote{font-size:14px;color:var(--muted2);margin-top:14px}
+body.theme-bespoke .footerGrid + .footerNote{margin-top:52px;padding-top:24px;border-top:1px solid var(--line)}
+body.theme-bespoke footer > .container{padding-bottom:36px}
+body.theme-bespoke footer .ivoryBar a:hover{color:var(--nuit)}
+@media (max-width:1000px){body.theme-bespoke .footerGrid{grid-template-columns:1fr 1fr;gap:36px}}
+@media (max-width:560px){body.theme-bespoke .footerGrid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){body.theme-bespoke *{transition:none !important}}
+body.theme-bespoke .authPage{padding-top:64px;padding-bottom:64px}
