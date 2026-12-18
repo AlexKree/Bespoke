@@ -2199,3 +2199,104 @@ body.theme-bespoke footer .ivoryBar a:hover{color:var(--nuit)}
 @media (prefers-reduced-motion:reduce){body.theme-bespoke *{transition:none !important}}
 body.theme-bespoke .authPage{display:block;padding:0 0 64px}
 body.theme-bespoke .authPage > .container{padding-top:64px}
+
+/* ═══ Maquettes du 18/12/2026 : pages bi-zone (Services, Partenaires) et pellicule (News & Market) ═══ */
+/* Monogramme au centre de la barre ivoire */
+body.theme-bespoke .ivoryBar{background:var(--ivoire) url(/assets/brand/monogramme-nuit.png) 50% 50%/30px auto no-repeat}
+
+/* ── Bi-zone : papier gaufré à gauche, grand visuel à droite, du haut de la page au pied ── */
+body.theme-bespoke.bizone{position:relative;isolation:isolate;--texte:var(--gut);--marge:var(--gut);background:#131b29}
+body.theme-bespoke.bizone header ~ main::before{display:none}
+body.bizone main{padding-bottom:0}
+body.bizone::before,body.bizone::after{content:'';position:absolute;z-index:-1;top:0;bottom:0;pointer-events:none}
+body.bizone::before{left:0;right:0;background:url(/assets/brand/papier-vagues.webp) 50% 100%/max(75vw,1024px) auto no-repeat,url(/assets/brand/papier-lisse.webp) 50% 0/max(75vw,1024px) auto repeat-y}
+body.bizone footer{background:none;border-top:1px solid var(--line)}
+body.bz-services{--photo:url(/assets/brand/housse-services.webp);--cadre:46% 60%}
+body.bz-partenaires{--photo:url(/assets/brand/housse-partenaires.webp);--cadre:40% 0;--taille:auto 118%}
+@media (min-width:2200px){body.bz-partenaires{--taille:cover}}
+body.bizone .kicker:has(+ h1){text-transform:uppercase}
+@media (min-width:1100px){
+  body.bizone::before{right:50%}
+  body.bizone::after{left:50%;right:0;background:linear-gradient(180deg,rgba(1,8,19,.6) 0,transparent 130px,transparent calc(100% - 640px),rgba(1,8,19,.72) calc(100% - 420px)),var(--photo) var(--cadre)/var(--taille,cover) no-repeat #050807}
+  body.theme-bespoke.bizone header{position:relative;background:none;border-bottom-color:rgba(248,243,233,.4)}
+  body.bizone .navbar{display:grid;grid-template-columns:1fr 1fr;gap:0;max-width:none;padding-left:0;padding-right:0}
+  body.bizone .brand{padding-left:var(--gut)}
+  body.bizone .navbar nav{padding:0 var(--gut) 0 28px;display:block}
+  body.bizone .navbar-menu{justify-content:space-between;gap:12px;width:100%}
+  body.bizone .navbar-menu .navlink,body.bizone .lang a{font-size:clamp(12.5px,1vw,15px)}
+  body.bizone footer > .container{max-width:none}
+  body.bizone .footerGrid{grid-template-columns:1.5fr 1fr 1.05fr 1.45fr;column-gap:0}
+  body.bizone .footerGrid > div{padding-right:28px}
+}
+body.bizone .footerText,body.bizone .footerLinks a,body.bizone .footerText a,body.bizone .footerNote{color:#D3D3D6}
+
+/* Services */
+body.bz-services main > .container > .card.pad-lg:has(h1):first-child{margin:0 calc(50vw - var(--gut)) 0 calc(var(--gut)*-1);padding:56px 48px 64px var(--gut);position:relative;background:url(/assets/brand/papier-vagues-haut.webp) 50% 100%/max(75vw,1024px) auto no-repeat;margin-top:-85px;padding-top:150px;z-index:-1}
+body.bz-services .card.pad-lg:has(h1) h1{font-size:clamp(36px,3.6vw,60px) !important;max-width:9em}
+body.bz-services .card.pad-lg:has(h1) .lead{color:var(--ivoire);text-shadow:0 0 12px #131b29,0 0 4px #131b29}
+body.bz-services .mission-section{margin-top:56px}
+body.bz-services .mission-section .container{max-width:none}
+body.bz-services .mission-grid{border-color:rgba(201,170,119,.4)}
+body.bz-services .mission-title{text-transform:uppercase;font-size:clamp(17px,1.45vw,22px)}
+body.bz-services .mission-card + .mission-card{border-color:rgba(201,170,119,.4)}
+body.bz-services .mission-text{color:#D3D3D6}
+body.bz-services .sectionTitle h2{color:var(--or)}
+body.bz-services .toolsIndex .toolsRow{border-top:0;border-bottom:1px solid var(--or)}
+body.bz-services .toolsIndex .toolsRow:last-child{border-bottom:0}
+body.bz-services .section:last-child{padding-bottom:88px}
+body.bz-services .section:last-child .card{background:rgba(3,10,22,.86);padding:36px 40px 40px;max-width:1180px;margin:0 auto}
+body.bz-services .section:last-child h2{text-transform:uppercase;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}
+body.bz-services .section:last-child .sub{font-style:italic;color:var(--ivoire)}
+@media (min-width:1100px){
+  body.bz-services .mission-grid{grid-template-columns:calc(25vw - var(--gut)/2) calc(25vw - var(--gut)/2) 1fr;gap:0}
+  body.bz-services .mission-card{padding-right:26px}
+  body.bz-services .mission-card:nth-child(3){border-left:0;padding-right:0}
+  body.bz-services .mission-card:nth-child(3) .mission-text{max-width:30ch}
+  body.bz-services .section:nth-of-type(1){margin-right:0}
+  body.bz-services .section:has(.toolsIndex){margin-right:calc(50vw - var(--gut) + 28px)}
+  body.bz-services .section:has(.toolsIndex) .sectionTitle{display:block}
+  body.bz-services .section:has(.toolsIndex) .sep{display:none}
+}
+
+/* Partenaires */
+body.bz-partenaires .contactLayout{padding-top:48px;padding-bottom:88px;margin:0}
+body.bz-partenaires .contactLayout .input{background-color:#050C18}
+body.bz-partenaires .contactAside .card{background:#050C18}
+body.bz-partenaires .mini{color:#B9BAC0}
+@media (min-width:1100px){
+  body.bz-partenaires .contactLayout{grid-template-columns:calc(50vw - var(--gut)) 1fr;gap:0}
+  body.bz-partenaires .contactLayout > .card.pad-lg{padding-right:32px}
+  body.bz-partenaires .contactAside{margin-left:auto;width:min(100% - 40px,460px)}
+}
+
+/* Téléphone et tablette : une colonne, le visuel devient une image pleine largeur */
+@media (max-width:1099px){
+  body.bz-services main > .container > .card.pad-lg:has(h1):first-child{margin:0 calc(var(--gut)*-1);padding:48px var(--gut) calc(88vw + 40px);z-index:auto}
+  body.bz-services main > .container > .card.pad-lg:has(h1):first-child::after{content:'';position:absolute;left:0;right:0;bottom:0;height:88vw;background:var(--photo) 50% 62%/cover no-repeat}
+  body.bz-services .section:last-child .card{padding:28px 22px}
+  body.bz-partenaires .contactLayout{grid-template-columns:minmax(0,1fr);gap:48px;padding-bottom:0}
+  body.bz-partenaires .contactAside{margin:0 calc(var(--gut)*-1);padding:56vw var(--gut) 48px;background:linear-gradient(180deg,transparent 40vw,#010813 78vw),var(--photo) 50% 0/100% auto no-repeat #010813}
+}
+
+/* ── News & Market : pellicule sur la moitié droite ── */
+body.theme-bespoke.pellicule{position:relative;isolation:isolate;--texte:max(var(--gut),calc(50vw - 660px));--marge:max(var(--gut),calc(50vw - 660px))}
+body.theme-bespoke.pellicule header ~ main::before{display:none}
+body.pellicule::before{content:'';position:absolute;z-index:-1;top:0;bottom:0;right:0;left:50%;pointer-events:none;background:url(/assets/brand/pellicule-1.webp) 0 0/100% auto no-repeat,url(/assets/brand/pellicule-2.webp) 0 0/100% auto repeat-y}
+body.pellicule footer{background:none}
+body.pellicule .kicker:has(+ h1){text-transform:uppercase}
+body.pellicule .marketBlock .card h2{font-weight:400 !important}
+body.theme-bespoke.pellicule main > .container > .card.pad-lg:has(h1){border-bottom:1px solid rgba(248,243,233,.35);padding:64px 0 48px;margin-bottom:0}
+body.pellicule .newsCard,body.pellicule .marketBlock .card,body.pellicule :is(.stat-card,.appreciation-card,.opportunity-card,.differentiator-card,.timeline-milestone){background:rgba(5,12,24,.94)}
+body.pellicule .marketBlock-head h2{color:var(--or);text-transform:uppercase;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:8px}
+body.pellicule .footerText,body.pellicule .footerLinks a,body.pellicule .footerText a,body.pellicule .footerNote{color:#D3D3D6}
+@media (min-width:1100px){
+  body.theme-bespoke.pellicule header{position:relative;background:none;border-bottom-color:rgba(201,170,119,.6)}
+  body.theme-bespoke.pellicule main > .container > .card.pad-lg:has(h1) > *{max-width:calc(50vw - var(--texte) - 48px)}
+  body.theme-bespoke.pellicule main > .container{margin-right:calc(max(9vw,50vw - 660px) - var(--gut))}
+}
+@media (max-width:1099px){body.pellicule::before{left:0;opacity:.45}}
+@media (min-width:1100px){
+  body.pellicule .newsGrid,body.pellicule .differentiators-grid{grid-template-columns:repeat(3,1fr)}
+  body.pellicule footer > .container{max-width:none}
+}
+@media (max-width:640px){body.theme-bespoke .ivoryBar{background-image:none}}
