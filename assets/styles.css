@@ -2212,8 +2212,7 @@ body.bizone::before,body.bizone::after{content:'';position:absolute;z-index:-1;t
 body.bizone::before{left:0;right:0;background:url(/assets/brand/papier-vagues.webp) 50% 100%/max(75vw,1024px) auto no-repeat,url(/assets/brand/papier-lisse.webp) 50% 0/max(75vw,1024px) auto repeat-y}
 body.bizone footer{background:none;border-top:1px solid var(--line)}
 body.bz-services{--photo:url(/assets/brand/services-cles.webp)}
-body.bz-partenaires{--photo:url(/assets/brand/housse-partenaires.webp);--cadre:40% 0;--taille:auto 118%}
-@media (min-width:2200px){body.bz-partenaires{--taille:cover}}
+body.bz-partenaires{--photo:url(/assets/brand/partenaires-arriere.webp)}
 body.bizone .kicker:has(+ h1){text-transform:uppercase}
 @media (min-width:1100px){
   body.bizone::before{right:50%}
@@ -2314,10 +2313,6 @@ body.pellicule .opportunity-card .opp-title{color:var(--ivoire)}
   body.theme-bespoke.pellicule main > .container > .card.pad-lg:has(h1) > *{max-width:calc(50vw - var(--retrait) - 48px)}
   body.pellicule::before{background-size:120% auto;background-position:0 -33vw;filter:brightness(1.3)}
 }
-@media (min-width:1100px) and (max-width:2199px){
-  /* Partenaires : logo de la housse dégagé, sous les encadrés */
-  body.bz-partenaires{--taille:auto 122%;--cadre:40% -7vw}
-}
 body.pellicule .stat-badge{color:var(--or);background:rgba(201,170,119,.12);border-color:rgba(201,170,119,.4)}
 @media (min-width:1200px){body.bz-partenaires .formRow label{white-space:nowrap}}
 body.bz-partenaires .formRow .field{min-width:0}
@@ -2334,4 +2329,15 @@ body.bz-partenaires .formRow .field{min-width:0}
 @media (max-width:1099px){
   body.bz-services main > .container > .card.pad-lg:has(h1):first-child::after{background-position:30% 50%}
   body.bz-services .section:has(.toolsIndex)::after{content:'';display:block;height:88vw;margin:32px calc(var(--gut)*-1) 0;background:url(/assets/brand/services-voiture.webp) 0 52%/155% auto no-repeat}
+}
+
+/* ── Partenaires : maquette p. 4 du 18/12 — arrière de la voiture verte, vagues du papier plus hautes ── */
+@media (min-width:1100px){
+  body.bz-partenaires::before{background-size:max(75vw,1320px) auto,max(75vw,1024px) auto}
+  body.bz-partenaires::after{background:linear-gradient(180deg,rgba(1,8,12,.5) 0,transparent 130px,transparent calc(100% - 660px),rgba(1,8,12,.62) calc(100% - 430px)),var(--photo) 0 0/auto 100% no-repeat #050807}
+  body.bz-partenaires .contactLayout > .card.pad-lg{padding-right:18px}
+}
+@media (min-width:1960px){body.bz-partenaires::after{background-size:auto,cover}}
+@media (max-width:1099px){
+  body.bz-partenaires .contactAside{padding-top:84vw;background:linear-gradient(180deg,transparent 62vw,#010813 100vw),var(--photo) 0 -72vw/100% auto no-repeat #010813}
 }
