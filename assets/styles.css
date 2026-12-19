@@ -2211,7 +2211,7 @@ body.bizone main{padding-bottom:0}
 body.bizone::before,body.bizone::after{content:'';position:absolute;z-index:-1;top:0;bottom:0;pointer-events:none}
 body.bizone::before{left:0;right:0;background:url(/assets/brand/papier-vagues.webp) 50% 100%/max(75vw,1024px) auto no-repeat,url(/assets/brand/papier-lisse.webp) 50% 0/max(75vw,1024px) auto repeat-y}
 body.bizone footer{background:none;border-top:1px solid var(--line)}
-body.bz-services{--photo:url(/assets/brand/housse-services.webp);--cadre:46% 60%}
+body.bz-services{--photo:url(/assets/brand/services-cles.webp)}
 body.bz-partenaires{--photo:url(/assets/brand/housse-partenaires.webp);--cadre:40% 0;--taille:auto 118%}
 @media (min-width:2200px){body.bz-partenaires{--taille:cover}}
 body.bizone .kicker:has(+ h1){text-transform:uppercase}
@@ -2322,13 +2322,16 @@ body.pellicule .stat-badge{color:var(--or);background:rgba(201,170,119,.12);bord
 @media (min-width:1200px){body.bz-partenaires .formRow label{white-space:nowrap}}
 body.bz-partenaires .formRow .field{min-width:0}
 
-/* Services : housse remontée, visible dès l'ouverture de la page, puis fondu sombre */
+/* ── Services : maquette p. 10 du 18/12 — clés BeSpoke en haut, voiture verte à côté des étapes ── */
 @media (min-width:1100px){
-  body.bz-services::after{background:
-    linear-gradient(180deg,rgba(1,8,19,.6) 0,transparent 130px),
-    linear-gradient(180deg,transparent calc(590px + 14vw),#050807 calc(590px + 42vw)),
-    var(--photo) 50% calc(570px - 100vw)/100% auto no-repeat #050807}
-  /* le logo s'arrête au-dessus de ce texte ; voile sombre pour la lecture */
-  body.bz-services .mission-card:nth-child(3){background:linear-gradient(90deg,rgba(3,8,12,.88) 0,rgba(3,8,12,.8) 60%,transparent)}
-  body.bz-services .mission-card:nth-child(3) .mission-text{color:var(--ivoire)}
+  body.bz-services::before,body.bz-services::after{z-index:-2}
+  body.bz-services::after{top:713px;background:linear-gradient(180deg,transparent calc(100% - 560px),rgba(1,8,12,.6) calc(100% - 380px)),url(/assets/brand/services-voiture.webp) 0 0/auto 100% no-repeat #050807}
+  body.bz-services .mission-section{position:relative}
+  /* calée sur le bas des trois colonnes, remonte jusqu'en haut de la page */
+  body.bz-services .mission-section::after{content:'';position:absolute;z-index:-1;pointer-events:none;left:50%;right:calc(var(--gut)*-1);bottom:0;height:max(919px,43.6vw);background:linear-gradient(90deg,rgba(3,8,12,.55),transparent 55%) 0 100%/100% 270px no-repeat,var(--photo) 0 100%/max(1053px,50vw) auto no-repeat #050807}
+  body.bz-services .mission-grid{margin-right:17vw}
+}
+@media (max-width:1099px){
+  body.bz-services main > .container > .card.pad-lg:has(h1):first-child::after{background-position:30% 50%}
+  body.bz-services .section:has(.toolsIndex)::after{content:'';display:block;height:88vw;margin:32px calc(var(--gut)*-1) 0;background:url(/assets/brand/services-voiture.webp) 0 52%/155% auto no-repeat}
 }
