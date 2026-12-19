@@ -2321,3 +2321,14 @@ body.pellicule .opportunity-card .opp-title{color:var(--ivoire)}
 body.pellicule .stat-badge{color:var(--or);background:rgba(201,170,119,.12);border-color:rgba(201,170,119,.4)}
 @media (min-width:1200px){body.bz-partenaires .formRow label{white-space:nowrap}}
 body.bz-partenaires .formRow .field{min-width:0}
+
+/* Services : housse remontée, visible dès l'ouverture de la page, puis fondu sombre */
+@media (min-width:1100px){
+  body.bz-services::after{background:
+    linear-gradient(180deg,rgba(1,8,19,.6) 0,transparent 130px),
+    linear-gradient(180deg,transparent calc(590px + 14vw),#050807 calc(590px + 42vw)),
+    var(--photo) 50% calc(570px - 100vw)/100% auto no-repeat #050807}
+  /* le logo s'arrête au-dessus de ce texte ; voile sombre pour la lecture */
+  body.bz-services .mission-card:nth-child(3){background:linear-gradient(90deg,rgba(3,8,12,.88) 0,rgba(3,8,12,.8) 60%,transparent)}
+  body.bz-services .mission-card:nth-child(3) .mission-text{color:var(--ivoire)}
+}
